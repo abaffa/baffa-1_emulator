@@ -1,0 +1,4 @@
+build/
+build-esc1/
+sw/data.dsk
+*.log

@@ -1,0 +1,61 @@
+--- z80user.h
++++ z80user.h
+@@ -89,11 +89,11 @@
+  * "traps" to simulate system calls. 
+  */
+ 
+-#include "zextest.h"
++#include "ref.h"
+ 
+ #define Z80_READ_BYTE(address, x)                                       \
+ {                                                                       \
+-        (x) = ((ZEXTEST *) context)->memory[(address) & 0xffff];	\
++        (x) = ((REF *) context)->memory[(address) & 0xffff];	\
+ }
+ 
+ #define Z80_FETCH_BYTE(address, x)		Z80_READ_BYTE((address), (x))
+@@ -102,7 +102,7 @@
+ {                                                                       \
+ 	unsigned char	*memory;					\
+ 									\
+-	memory = ((ZEXTEST *) context)->memory;				\
++	memory = ((REF *) context)->memory;				\
+         (x) = memory[(address) & 0xffff]                                \
+                 | (memory[((address) + 1) & 0xffff] << 8);              \
+ }
+@@ -111,14 +111,14 @@
+ 
+ #define Z80_WRITE_BYTE(address, x)                                      \
+ {                                                                       \
+-        ((ZEXTEST *) context)->memory[(address) & 0xffff] = (x);	\
++        ((REF *) context)->memory[(address) & 0xffff] = (x);	\
+ }
+ 
+ #define Z80_WRITE_WORD(address, x)                                      \
+ {                                                                       \
+ 	unsigned char	*memory;					\
+ 									\
+-	memory = ((ZEXTEST *) context)->memory;				\
++	memory = ((REF *) context)->memory;				\
+         memory[(address) & 0xffff] = (x); 				\
+         memory[((address) + 1) & 0xffff] = (x) >> 8; 			\
+ }
+@@ -127,16 +127,9 @@
+ 
+ #define Z80_WRITE_WORD_INTERRUPT(address, x)	Z80_WRITE_WORD((address), (x))
+ 
+-#define Z80_INPUT_BYTE(port, x)                                         \
+-{                                                                       \
+-        SystemCall((ZEXTEST *) context);				\
+-}
++#define Z80_INPUT_BYTE(port, x) { (x) = ref_in((REF *) context, (port)); }
+ 
+-#define Z80_OUTPUT_BYTE(port, x)                                        \
+-{                                                                       \
+-        ((ZEXTEST *) context)->is_done = !0; 				\
+-        number_cycles = 0;                                              \
+-}
++#define Z80_OUTPUT_BYTE(port, x) { ref_out((REF *) context, (port), (x)); }
+ 
+ #ifdef __cplusplus
+ }

@@ -1,0 +1,77 @@
+--- /home/claude/emu/baffa1emu/include/baffa1/devices.h	2026-12-02 23:51:27.000000000 -0300
++++ include/baffa1/devices.h	2026-12-03 14:55:10.713739075 -0300
+@@ -34,6 +34,9 @@
+     uint32_t extra = 0;              // bytes extras de DRQ por comando (1 no emulador antigo)
+     uint32_t pos = 0, remaining = 0;
+     bool writing = false, dirty = false;
++    bool identifying = false;        // IDENTIFY DEVICE (ECh): 512 bytes de ident
++    uint8_t ident[512] = {0};
++    void build_ident();
+     uint32_t lba() const;
+     uint8_t read(int r, bool side_effect);
+     void write(int r, uint8_t v);
+--- /home/claude/emu/baffa1emu/src/devices.cpp	2026-12-02 23:51:27.000000000 -0300
++++ src/devices.cpp	2026-12-03 14:55:10.714045137 -0300
+@@ -58,6 +58,14 @@
+     if (r == 7) return status;
+     if (r == 1) return 0;                                  // sem erro
+     if (r == 0) {
++        if (identifying && (status & 0x08)) {
++            uint8_t v = ident[pos & 511];
++            if (side_effect) {
++                pos++;
++                if (--remaining == 0) { status = idle; identifying = false; }
++            }
++            return v;
++        }
+         if (!(status & 0x08) || writing) return 0xFF;
+         uint8_t v = pos < disk.size() ? disk[pos] : 0;
+         if (side_effect) {
+@@ -82,7 +90,14 @@
+     }
+     if (r != 7) { reg[r] = v; return; }
+     switch (v) {                                           // comando
++    case 0xEC:                                             // IDENTIFY DEVICE (como um cartao CF)
++        build_ident();
++        identifying = true; writing = false;
++        pos = 0; remaining = 512;
++        status = (uint8_t)(idle | 0x08);
++        break;
+     case 0x20: case 0x21: case 0x30: case 0x31: {
++        identifying = false;
+         uint32_t n = reg[2] ? reg[2] : 256;
+         pos = lba() * 512u;
+         remaining = n * 512u + extra;
+@@ -97,6 +112,32 @@
+     }
+ }
+ 
++// Palavras de identificacao de um cartao CF em modo LBA (ATA, palavras little-endian,
++// strings com os bytes de cada palavra trocados).
++void Ide::build_ident() {
++    for (auto& b : ident) b = 0;
++    auto wr = [&](int w, uint16_t v) { ident[2 * w] = (uint8_t)(v & 0xFF); ident[2 * w + 1] = (uint8_t)(v >> 8); };
++    auto str = [&](int w, int n, const char* s) {
++        for (int i = 0; i < 2 * n; i++) {
++            char c = *s ? *s++ : ' ';
++            ident[2 * w + (i ^ 1)] = (uint8_t)c;
++        }
++    };
++    uint32_t sectors = (uint32_t)(disk.size() / 512);
++    if (sectors == 0) sectors = 1;
++    wr(0, 0x848A);                                         // assinatura CFA
++    wr(1, (uint16_t)(sectors / (16 * 63) > 16383 ? 16383 : sectors / (16 * 63)));
++    wr(3, 16); wr(6, 63);
++    str(10, 10, "BAFFA1-0001");
++    str(23, 4, "1.0");
++    str(27, 20, "Baffa-1 IDE/CF (baffa1emu)");
++    wr(47, 0x0001);
++    wr(49, 0x0200);                                        // LBA suportado
++    wr(53, 0x0001);
++    wr(60, (uint16_t)(sectors & 0xFFFF)); wr(61, (uint16_t)(sectors >> 16));
++    wr(83, 0x0004);                                        // conjunto de comandos CFA
++}
++
+ // ---------------------------------------------------------------- RTC M48T02
+ static uint8_t to_bcd(int v) { return (uint8_t)(((v / 10) << 4) | (v % 10)); }
+ static int from_bcd(uint8_t v) { return (v >> 4) * 10 + (v & 0x0F); }

@@ -1,0 +1,2 @@
+Baffa-1 rodando CP/M 2.2 com microcodigo 8080.
+Este arquivo foi lido do disco IDE pela BIOS.

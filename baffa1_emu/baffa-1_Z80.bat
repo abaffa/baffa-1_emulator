@@ -1,0 +1,1 @@
+..\x64\Release\baffa1_emu_esc1.exe --roms _microcodigo/baffa1_Z80/roms --bios _microcodigo/baffa1_Z80/build/boot.rom --disk _microcodigo/baffa1_Z80/build/romwbw.img

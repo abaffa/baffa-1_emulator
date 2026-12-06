@@ -1,0 +1,1 @@
+..\x64\Release\baffa1_emu.exe --roms _microcodigo/baffa1_microcode_original/roms --bios _microcodigo/baffa1_microcode_original/sw/bios2.obj --disk _microcodigo/baffa1_microcode_original/sw/data.dsk 

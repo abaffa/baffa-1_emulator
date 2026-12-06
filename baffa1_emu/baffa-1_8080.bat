@@ -1,0 +1,1 @@
+..\x64\Release\baffa1_emu.exe --roms _microcodigo/baffa1_8080/roms --bios _microcodigo/baffa1_8080/build/boot.rom --disk _microcodigo/baffa1_8080/build/cpm.dsk

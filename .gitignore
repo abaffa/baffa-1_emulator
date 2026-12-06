@@ -351,3 +351,11 @@ MigrationBackup/
 /build
 /bin
 /_old
+/baffa1_emu/tests
+/baffa1_emu/x64
+/baffa1_emu/Debug
+/x64
+/Debug
+/baffa1_emu/_microcodigo/baffa1_microcode_original.zip
+/baffa1_emu/_microcodigo/baffa1_microcodigo_8080.zip
+/baffa1_emu/_microcodigo/baffa1_microcodigo_z80.zip

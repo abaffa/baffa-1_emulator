@@ -1,0 +1,256 @@
+00  NOP          0 (fetch) palavras
+01  LXI B,d16     6 palavras
+02  STAX B        5 palavras
+03  INX B         2 palavras
+04  INR B         3 palavras
+05  DCR B         3 palavras
+06  MVI B,d8      3 palavras
+07  RLC           1 palavras
+08  *NOP          1 palavras
+09  DAD B         4 palavras
+0A  LDAX B        4 palavras
+0B  DCX B         2 palavras
+0C  INR C         3 palavras
+0D  DCR C         3 palavras
+0E  MVI C,d8      3 palavras
+0F  RRC           1 palavras
+10  *NOP          1 palavras
+11  LXI D,d16     6 palavras
+12  STAX D        5 palavras
+13  INX D         2 palavras
+14  INR D         3 palavras
+15  DCR D         3 palavras
+16  MVI D,d8      3 palavras
+17  RAL           1 palavras
+18  *NOP          1 palavras
+19  DAD D         4 palavras
+1A  LDAX D        4 palavras
+1B  DCX D         2 palavras
+1C  INR E         3 palavras
+1D  DCR E         3 palavras
+1E  MVI E,d8      3 palavras
+1F  RAR           1 palavras
+20  *NOP          1 palavras
+21  LXI H,d16     6 palavras
+22  SHLD a16     13 palavras
+23  INX H         2 palavras
+24  INR H         3 palavras
+25  DCR H         3 palavras
+26  MVI H,d8      3 palavras
+27  DAA          14 palavras
+28  *NOP          1 palavras
+29  DAD H         4 palavras
+2A  LHLD a16     12 palavras
+2B  DCX H         2 palavras
+2C  INR L         3 palavras
+2D  DCR L         3 palavras
+2E  MVI L,d8      3 palavras
+2F  CMA           1 palavras
+30  *NOP          1 palavras
+31  LXI SP,d16    6 palavras
+32  STA a16       9 palavras
+33  INX SP        2 palavras
+34  INR M         7 palavras
+35  DCR M         7 palavras
+36  MVI M,d8      6 palavras
+37  STC           1 palavras
+38  *NOP          1 palavras
+39  DAD SP        4 palavras
+3A  LDA a16       8 palavras
+3B  DCX SP        2 palavras
+3C  INR A         3 palavras
+3D  DCR A         3 palavras
+3E  MVI A,d8      3 palavras
+3F  CMC           1 palavras
+40  MOV B,B       1 palavras
+41  MOV B,C       1 palavras
+42  MOV B,D       1 palavras
+43  MOV B,E       1 palavras
+44  MOV B,H       1 palavras
+45  MOV B,L       1 palavras
+46  MOV B,M       4 palavras
+47  MOV B,A       1 palavras
+48  MOV C,B       1 palavras
+49  MOV C,C       1 palavras
+4A  MOV C,D       1 palavras
+4B  MOV C,E       1 palavras
+4C  MOV C,H       1 palavras
+4D  MOV C,L       1 palavras
+4E  MOV C,M       4 palavras
+4F  MOV C,A       1 palavras
+50  MOV D,B       1 palavras
+51  MOV D,C       1 palavras
+52  MOV D,D       1 palavras
+53  MOV D,E       1 palavras
+54  MOV D,H       1 palavras
+55  MOV D,L       1 palavras
+56  MOV D,M       4 palavras
+57  MOV D,A       1 palavras
+58  MOV E,B       1 palavras
+59  MOV E,C       1 palavras
+5A  MOV E,D       1 palavras
+5B  MOV E,E       1 palavras
+5C  MOV E,H       1 palavras
+5D  MOV E,L       1 palavras
+5E  MOV E,M       4 palavras
+5F  MOV E,A       1 palavras
+60  MOV H,B       1 palavras
+61  MOV H,C       1 palavras
+62  MOV H,D       1 palavras
+63  MOV H,E       1 palavras
+64  MOV H,H       1 palavras
+65  MOV H,L       1 palavras
+66  MOV H,M       4 palavras
+67  MOV H,A       1 palavras
+68  MOV L,B       1 palavras
+69  MOV L,C       1 palavras
+6A  MOV L,D       1 palavras
+6B  MOV L,E       1 palavras
+6C  MOV L,H       1 palavras
+6D  MOV L,L       1 palavras
+6E  MOV L,M       4 palavras
+6F  MOV L,A       1 palavras
+70  MOV M,B       5 palavras
+71  MOV M,C       5 palavras
+72  MOV M,D       5 palavras
+73  MOV M,E       5 palavras
+74  MOV M,H       5 palavras
+75  MOV M,L       5 palavras
+76  HLT           2 palavras
+77  MOV M,A       5 palavras
+78  MOV A,B       1 palavras
+79  MOV A,C       1 palavras
+7A  MOV A,D       1 palavras
+7B  MOV A,E       1 palavras
+7C  MOV A,H       1 palavras
+7D  MOV A,L       1 palavras
+7E  MOV A,M       4 palavras
+7F  MOV A,A       1 palavras
+80  ADD B         4 palavras
+81  ADD C         4 palavras
+82  ADD D         4 palavras
+83  ADD E         4 palavras
+84  ADD H         4 palavras
+85  ADD L         4 palavras
+86  ADD M         6 palavras
+87  ADD A         4 palavras
+88  ADC B         4 palavras
+89  ADC C         4 palavras
+8A  ADC D         4 palavras
+8B  ADC E         4 palavras
+8C  ADC H         4 palavras
+8D  ADC L         4 palavras
+8E  ADC M         6 palavras
+8F  ADC A         4 palavras
+90  SUB B         4 palavras
+91  SUB C         4 palavras
+92  SUB D         4 palavras
+93  SUB E         4 palavras
+94  SUB H         4 palavras
+95  SUB L         4 palavras
+96  SUB M         6 palavras
+97  SUB A         4 palavras
+98  SBB B         4 palavras
+99  SBB C         4 palavras
+9A  SBB D         4 palavras
+9B  SBB E         4 palavras
+9C  SBB H         4 palavras
+9D  SBB L         4 palavras
+9E  SBB M         6 palavras
+9F  SBB A         4 palavras
+A0  ANA B         3 palavras
+A1  ANA C         3 palavras
+A2  ANA D         3 palavras
+A3  ANA E         3 palavras
+A4  ANA H         3 palavras
+A5  ANA L         3 palavras
+A6  ANA M         5 palavras
+A7  ANA A         3 palavras
+A8  XRA B         2 palavras
+A9  XRA C         2 palavras
+AA  XRA D         2 palavras
+AB  XRA E         2 palavras
+AC  XRA H         2 palavras
+AD  XRA L         2 palavras
+AE  XRA M         4 palavras
+AF  XRA A         2 palavras
+B0  ORA B         2 palavras
+B1  ORA C         2 palavras
+B2  ORA D         2 palavras
+B3  ORA E         2 palavras
+B4  ORA H         2 palavras
+B5  ORA L         2 palavras
+B6  ORA M         4 palavras
+B7  ORA A         2 palavras
+B8  CMP B         4 palavras
+B9  CMP C         4 palavras
+BA  CMP D         4 palavras
+BB  CMP E         4 palavras
+BC  CMP H         4 palavras
+BD  CMP L         4 palavras
+BE  CMP M         6 palavras
+BF  CMP A         4 palavras
+C0  RNZ          10 palavras
+C1  POP B         8 palavras
+C2  JNZ a16       8 palavras
+C3  JMP a16       5 palavras
+C4  CNZ a16      19 palavras
+C5  PUSH B        9 palavras
+C6  ADI d8        5 palavras
+C7  RST 0        10 palavras
+C8  RZ           10 palavras
+C9  RET           8 palavras
+CA  JZ a16        8 palavras
+CB  *JMP a16      5 palavras
+CC  CZ a16       19 palavras
+CD  CALL a16     16 palavras
+CE  ACI d8        5 palavras
+CF  RST 1        10 palavras
+D0  RNC          10 palavras
+D1  POP D         8 palavras
+D2  JNC a16       8 palavras
+D3  OUT d8        7 palavras
+D4  CNC a16      19 palavras
+D5  PUSH D        9 palavras
+D6  SUI d8        5 palavras
+D7  RST 2        10 palavras
+D8  RC           10 palavras
+D9  *RET          8 palavras
+DA  JC a16        8 palavras
+DB  IN d8         6 palavras
+DC  CC a16       19 palavras
+DD  *CALL a16    16 palavras
+DE  SBI d8        5 palavras
+DF  RST 3        10 palavras
+E0  RPO          18 palavras
+E1  POP H         8 palavras
+E2  JPO a16      16 palavras
+E3  XTHL         14 palavras
+E4  CPO a16      27 palavras
+E5  PUSH H        9 palavras
+E6  ANI d8        4 palavras
+E7  RST 4        10 palavras
+E8  RPE          18 palavras
+E9  PCHL          2 palavras
+EA  JPE a16      16 palavras
+EB  XCHG          6 palavras
+EC  CPE a16      27 palavras
+ED  *CALL a16    16 palavras
+EE  XRI d8        3 palavras
+EF  RST 5        10 palavras
+F0  RP           10 palavras
+F1  POP PSW      10 palavras
+F2  JP a16        8 palavras
+F3  DI            1 palavras
+F4  CP a16       19 palavras
+F5  PUSH PSW     25 palavras
+F6  ORI d8        3 palavras
+F7  RST 6        10 palavras
+F8  RM           10 palavras
+F9  SPHL          2 palavras
+FA  JM a16        8 palavras
+FB  EI            1 palavras
+FC  CM a16       19 palavras
+FD  *CALL a16    16 palavras
+FE  CPI d8        5 palavras
+FF  RST 7        10 palavras
